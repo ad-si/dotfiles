@@ -82,6 +82,10 @@ com.sublimetext.4              hpp                      all
 com.sublimetext.4              cs                       all
 com.sublimetext.4              go                       all
 
+io.github.ad-si.lilytub-studio  ly                      all
+# Frescobaldi claims .ly via its own UTI, which takes precedence over the extension
+io.github.ad-si.lilytub-studio  org.frescobaldi.frescobaldi.ly  all
+
 com.sublimetext.4              public.python-script     all
 com.sublimetext.4              public.ruby-script       all
 
