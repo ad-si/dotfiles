@@ -1,0 +1,42 @@
+#!/usr/bin/env swift
+
+// Set the default app for file extensions.
+// Unlike duti, this also works for extensions without a declared UTI
+// (dynamic `dyn.*` types), which duti fails on with error -50.
+//
+// Usage: set-default-app <path/to/App.app> <ext> [<ext> ...]
+
+import AppKit
+import UniformTypeIdentifiers
+
+let args = CommandLine.arguments.dropFirst()
+guard args.count >= 2 else {
+  FileHandle.standardError.write(
+    "Usage: set-default-app <path/to/App.app> <ext> [<ext> ...]\n"
+      .data(using: .utf8)!
+  )
+  exit(1)
+}
+
+let appUrl = URL(fileURLWithPath: args.first!)
+var failed = false
+let group = DispatchGroup()
+
+for ext in args.dropFirst() {
+  guard let type = UTType(filenameExtension: ext) else {
+    print("\(ext): no type")
+    failed = true
+    continue
+  }
+  group.enter()
+  NSWorkspace.shared.setDefaultApplication(at: appUrl, toOpen: type) { err in
+    if let err = err {
+      print("\(ext): \(err.localizedDescription)")
+      failed = true
+    }
+    group.leave()
+  }
+}
+
+group.wait()
+exit(failed ? 1 : 0)

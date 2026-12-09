@@ -38,3 +38,6 @@ git config --global gpg.program "$(which gpg)"
 
 # Set default apps for file extensions
 duti ./home/duti
+./bin/set-default-app "/Applications/Sublime Text.app" \
+  chs dhall elm gleam graphql hs jsx litcoffee ncl project purs rs snap \
+  test typ

@@ -57,23 +57,19 @@ com.sublimetext.4              public.x509-certificate  all
 
 ################################# SOURCE CODE ##################################
 
-com.microsoft.VSCode           dhall                    all
-com.microsoft.VSCode           elm                      all
-com.microsoft.VSCode           hs                       all
-com.microsoft.VSCode           js                       all
-com.microsoft.VSCode           jsx                      all
-com.microsoft.VSCode           ncl                      all
-com.microsoft.VSCode           purs                     all
-com.microsoft.VSCode           rs                       all
-com.microsoft.VSCode           sql                      all
-com.microsoft.VSCode           toml                     all
-com.microsoft.VSCode           ts                       all
-com.microsoft.VSCode           tsx                      all
+# Extensions without a declared UTI (e.g. rs, hs, elm)
+# can't be set with duti => see `bin/set-default-app` in install.sh
 
-com.microsoft.VSCode           public.json              all
-com.microsoft.VSCode           public.make-source       all
-com.microsoft.VSCode           public.shell-script      all
-com.microsoft.VSCode           public.yaml              all
+com.sublimetext.4              js                       all
+com.sublimetext.4              toml                     all
+com.sublimetext.4              ts                       all
+com.sublimetext.4              tsx                      all
+
+com.sublimetext.4              public.json              all
+com.sublimetext.4              public.make-source       all
+com.sublimetext.4              public.shell-script      all
+com.sublimetext.4              public.yaml              all
+com.sublimetext.4              com.wolfram.script       all
 
 com.sublimetext.4              c                        all
 com.sublimetext.4              h                        all
